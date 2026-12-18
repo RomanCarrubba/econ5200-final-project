@@ -9,6 +9,7 @@ r = json.load(open("results.json"))
 st.set_page_config(page_title="Consulting Report", layout="wide")
 st.title(r["question"])
 st.caption(f"{r['design']}, {r['estimand']}, N = {r['n']:,}")
+st.warning("Provisional estimate: a causal interpretation requires parallel trends and accurate policy histories. Some comparison states may have incentives; the interval does not capture this uncertainty.")
 
 st.sidebar.header("Your scenario")
 reach = st.sidebar.number_input("Total light-duty vehicles", min_value=1, value=100, step=10)
@@ -22,13 +23,13 @@ total_lo = (est - 1.96 * se) / 100 * reach
 total_hi = (est + 1.96 * se) / 100 * reach
 
 c1, c2 = st.columns(2)
-c1.metric("EV-share change (percentage points)", f"{est:+.3f}")
-c2.metric("Estimated change in EVs", f"{total:+,.1f}",
+c1.metric("Estimated EV-share change (percentage points)", f"{est:+.3f}")
+c2.metric("Conditional change in EVs", f"{total:+,.1f}",
           f"95% CI [{total_lo:+,.1f}, {total_hi:+,.1f}]")
 
 st.markdown(
-    f"With **{reach:,}** light-duty vehicles, the estimated change is "
-    f"**{total:+,.1f} EVs**, assuming {bias:.0%} hidden bias."
+    f"For **{reach:,}** light-duty vehicles, the estimated counterfactual change is "
+    f"**{total:+,.1f} EVs**, assuming {bias:.0%} hidden bias and that the causal assumptions hold."
 )
 st.caption("Assumes the estimate applies to this state and the vehicle total stays fixed.")
 

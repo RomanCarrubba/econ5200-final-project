@@ -1,14 +1,14 @@
 {
   "question": "Do state EV purchase incentives increase EV share?",
   "design": "Two-way fixed-effects difference-in-differences",
-  "estimand": "Treated-post regression coefficient",
-  "estimate": 0.48045233463035003,
-  "se": 0.15193764499172177,
-  "n": 414,
+  "estimand": "Treated-post regression coefficient; causal interpretation is conditional",
+  "estimate": 0.6053695955369581,
+  "se": 0.19120410538483568,
+  "n": 396,
   "unit": "percentage points of EV share",
-  "baseline": 0.4872266666666666,
-  "robustness_value": 0.2511056747953116,
+  "baseline": 0.4914441416893733,
+  "robustness_value": 0.24819022806476365,
   "robustness_value_description": "Applies to the gasoline-adjusted model",
-  "gasoline_adjusted_estimate": 0.4696137118808854,
+  "gasoline_adjusted_estimate": 0.5388071947571088,
   "provisional": true
 }
